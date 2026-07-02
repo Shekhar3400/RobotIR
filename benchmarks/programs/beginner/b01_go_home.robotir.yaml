@@ -1,0 +1,12 @@
+robotir_version: "0.1"
+metadata:
+  name: "B01 Go Home"
+  difficulty: beginner
+skills:
+  - name: go_home
+    entry: true
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

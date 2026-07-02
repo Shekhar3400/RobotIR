@@ -1,0 +1,52 @@
+robotir_version: "0.1"
+metadata:
+  name: "A04 Multi-Waypoint Path"
+  difficulty: advanced
+entry_point: trace_path
+skills:
+  - name: trace_path
+    entry: true
+    parameters:
+      - name: p1
+        type: Pose
+      - name: p2
+        type: Pose
+      - name: p3
+        type: Pose
+      - name: p4
+        type: Pose
+      - name: p5
+        type: Pose
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+      - type: MoveL
+        target: p1
+        speed: 0.2
+        acceleration: 0.3
+        blend_radius: 0.01
+      - type: MoveL
+        target: p2
+        speed: 0.2
+        acceleration: 0.3
+        blend_radius: 0.01
+      - type: MoveL
+        target: p3
+        speed: 0.2
+        acceleration: 0.3
+        blend_radius: 0.01
+      - type: MoveL
+        target: p4
+        speed: 0.2
+        acceleration: 0.3
+        blend_radius: 0.01
+      - type: MoveL
+        target: p5
+        speed: 0.2
+        acceleration: 0.3
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

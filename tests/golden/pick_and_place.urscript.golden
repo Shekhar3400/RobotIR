@@ -1,0 +1,58 @@
+# ============================================================
+# RobotIR-generated URScript
+# Program  : Pick and Place
+# Author   : RobotIR Team
+# Robot    : ur5e (Universal Robots UR5e)
+# RobotIR  : v0.1
+# Generated: TIMESTAMP
+# WARNING   : Do not edit manually — regenerate from source.
+# ============================================================
+
+def open_gripper():
+  # RobotIR skill: open_gripper
+  
+  set_digital_out(0, False)
+  sleep(0.3000)
+end
+
+
+def close_gripper():
+  # RobotIR skill: close_gripper
+  
+  set_digital_out(0, True)
+  sleep(0.3000)
+  # Verify grasp by checking gripper DI feedback
+  if get_digital_in(1) == False:
+    # Grasp failure — object not detected
+    set_digital_out(1, True)
+  end
+end
+
+
+def pick_and_place(pick_pose, place_pose, approach_height, travel_speed):
+  # RobotIR skill: pick_and_place
+  
+  # === Pick Phase ===
+  open_gripper()
+  pre_pick = p[0.400000, -0.200000, 0.350000, 3.141590, 0.000000, 0.000000]
+  movej(pre_pick, a=1.5708, v=1.5708, r=0.0200)
+  movel(pick_pose, a=0.3900, v=0.1500)
+  close_gripper()
+  movel(pre_pick, a=0.3900, v=0.1500, r=0.0200)
+  # === Transit Phase ===
+  pre_place = p[0.200000, 0.400000, 0.350000, 3.141590, 0.000000, 0.000000]
+  movej(pre_place, a=1.5708, v=1.8850, r=0.0200)
+  # === Place Phase ===
+  movel(place_pose, a=0.3900, v=0.1500)
+  open_gripper()
+  movel(pre_place, a=0.3900, v=0.2000)
+  # === Return to Home ===
+  movej([0.000000, -1.570800, 1.570800, -1.570800, -1.570800, 0.000000], a=1.2566, v=1.2566)
+end
+
+def main():
+  # Entry point — calls the primary skill
+  pick_and_place(approach_height=0.1, travel_speed=0.5)
+end
+
+main()

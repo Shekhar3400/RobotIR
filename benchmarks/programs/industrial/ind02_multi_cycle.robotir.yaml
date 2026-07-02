@@ -1,0 +1,84 @@
+robotir_version: "0.1"
+metadata:
+  name: "IND02 Multi-Cycle Production"
+  difficulty: industrial
+entry_point: production_run
+skills:
+  - name: home
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.5
+        acceleration: 0.5
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.25
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.25
+  - name: single_cycle
+    parameters:
+      - name: pick_pose
+        type: Pose
+      - name: place_pose
+        type: Pose
+    body:
+      - type: Call
+        skill: open_gripper
+      - type: Call
+        skill: home
+      - type: WaitDI
+        channel: 2
+        value: true
+        timeout: 10.0
+      - type: MoveL
+        target: pick_pose
+        speed: 0.15
+        acceleration: 0.3
+      - type: Call
+        skill: close_gripper
+      - type: Call
+        skill: home
+      - type: MoveL
+        target: place_pose
+        speed: 0.15
+        acceleration: 0.3
+      - type: Call
+        skill: open_gripper
+      - type: SetDO
+        channel: 5
+        value: true
+      - type: WaitTime
+        duration: 0.1
+      - type: SetDO
+        channel: 5
+        value: false
+  - name: production_run
+    entry: true
+    parameters:
+      - name: pick_pose
+        type: Pose
+      - name: place_pose
+        type: Pose
+    body:
+      - type: Loop
+        count: 10
+        body:
+          - type: Call
+            skill: single_cycle
+            args:
+              pick_pose: pick_pose
+              place_pose: place_pose
+      - type: Call
+        skill: home
+      - type: SetDO
+        channel: 6
+        value: true

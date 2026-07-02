@@ -1,0 +1,88 @@
+robotir_version: "0.1"
+metadata:
+  name: "A07 Dual-Pass Welding"
+  difficulty: advanced
+entry_point: dual_pass_weld
+skills:
+  - name: torch_on
+    body:
+      - type: SetDO
+        channel: 2
+        value: true
+      - type: WaitTime
+        duration: 0.4
+  - name: torch_off
+    body:
+      - type: SetDO
+        channel: 2
+        value: false
+      - type: WaitTime
+        duration: 0.2
+  - name: weld_pass
+    parameters:
+      - name: approach
+        type: Pose
+      - name: start
+        type: Pose
+      - name: end
+        type: Pose
+      - name: weld_speed
+        type: Float
+        default: 0.008
+    body:
+      - type: Call
+        skill: torch_off
+      - type: MoveJ
+        target: approach
+        speed: 0.4
+        acceleration: 0.5
+      - type: MoveL
+        target: start
+        speed: 0.05
+        acceleration: 0.2
+      - type: WaitTime
+        duration: 0.2
+      - type: Call
+        skill: torch_on
+      - type: MoveL
+        target: end
+        speed: 0.008
+        acceleration: 0.05
+      - type: Call
+        skill: torch_off
+      - type: MoveL
+        target: approach
+        speed: 0.05
+        acceleration: 0.3
+  - name: dual_pass_weld
+    entry: true
+    parameters:
+      - name: approach
+        type: Pose
+      - name: seam_start
+        type: Pose
+      - name: seam_end
+        type: Pose
+    body:
+      - type: Comment
+        text: First pass — root weld
+      - type: Call
+        skill: weld_pass
+        args:
+          approach: approach
+          start: seam_start
+          end: seam_end
+      - type: WaitTime
+        duration: 2.0
+      - type: Comment
+        text: Second pass — fill weld
+      - type: Call
+        skill: weld_pass
+        args:
+          approach: approach
+          start: seam_start
+          end: seam_end
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

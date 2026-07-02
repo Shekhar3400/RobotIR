@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robotir"
+version = "0.1.0"
+description = "RobotIR: An Intermediate Representation for Robotic Skills"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "RobotIR Contributors" }]
+keywords = ["robotics", "compiler", "IR", "intermediate-representation", "URScript"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Compilers",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "mypy>=1.10",
+    "types-PyYAML>=6.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+robotir = "robotir.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/robotir/robotir"
+Repository = "https://github.com/robotir/robotir"
+Documentation = "https://robotir.readthedocs.io"
+"Bug Tracker" = "https://github.com/robotir/robotir/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+mypy_path = "src"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

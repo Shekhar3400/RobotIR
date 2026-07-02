@@ -1,0 +1,17 @@
+robotir_version: "0.1"
+metadata:
+  name: "B08 Wait Digital Input"
+  difficulty: beginner
+skills:
+  - name: wait_for_part
+    entry: true
+    body:
+      - type: Comment
+        text: Wait for part sensor
+      - type: WaitDI
+        channel: 0
+        value: true
+        timeout: 10.0
+      - type: SetDO
+        channel: 1
+        value: true

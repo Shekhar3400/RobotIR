@@ -1,0 +1,123 @@
+robotir_version: "0.1"
+metadata:
+  name: "IND01 Full Workstation"
+  difficulty: industrial
+entry_point: run_station
+skills:
+  - name: home
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.3
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.3
+  - name: verify_grasp
+    body:
+      - type: WaitDI
+        channel: 1
+        value: true
+        timeout: 2.0
+  - name: trigger_camera
+    body:
+      - type: SetDO
+        channel: 3
+        value: true
+      - type: WaitTime
+        duration: 0.2
+      - type: SetDO
+        channel: 3
+        value: false
+  - name: signal_done
+    body:
+      - type: SetDO
+        channel: 5
+        value: true
+      - type: WaitTime
+        duration: 0.5
+      - type: SetDO
+        channel: 5
+        value: false
+  - name: pick
+    parameters:
+      - name: pick_pose
+        type: Pose
+    body:
+      - type: Call
+        skill: open_gripper
+      - type: Call
+        skill: home
+      - type: MoveL
+        target: pick_pose
+        speed: 0.15
+        acceleration: 0.3
+      - type: Call
+        skill: close_gripper
+      - type: Call
+        skill: verify_grasp
+      - type: Call
+        skill: home
+  - name: inspect
+    body:
+      - type: Call
+        skill: trigger_camera
+      - type: ReadDI
+        channel: 4
+        variable: pass_fail
+  - name: place
+    parameters:
+      - name: place_pose
+        type: Pose
+    body:
+      - type: Call
+        skill: home
+      - type: MoveL
+        target: place_pose
+        speed: 0.15
+        acceleration: 0.3
+      - type: Call
+        skill: open_gripper
+      - type: Call
+        skill: home
+  - name: run_station
+    entry: true
+    parameters:
+      - name: pick_pose
+        type: Pose
+      - name: good_bin
+        type: Pose
+      - name: bad_bin
+        type: Pose
+    body:
+      - type: Call
+        skill: pick
+        args:
+          pick_pose: pick_pose
+      - type: Call
+        skill: inspect
+      - type: If
+        condition: "pass_fail == True"
+        then:
+          - type: Call
+            skill: place
+            args:
+              place_pose: good_bin
+        else:
+          - type: Call
+            skill: place
+            args:
+              place_pose: bad_bin
+      - type: Call
+        skill: signal_done

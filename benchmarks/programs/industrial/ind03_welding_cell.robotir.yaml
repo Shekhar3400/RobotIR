@@ -1,0 +1,107 @@
+robotir_version: "0.1"
+metadata:
+  name: "IND03 Welding Cell"
+  difficulty: industrial
+entry_point: weld_sequence
+skills:
+  - name: home
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+  - name: torch_on
+    body:
+      - type: SetDO
+        channel: 2
+        value: true
+      - type: WaitTime
+        duration: 0.5
+  - name: torch_off
+    body:
+      - type: SetDO
+        channel: 2
+        value: false
+      - type: WaitTime
+        duration: 0.2
+  - name: purge_gas
+    body:
+      - type: SetDO
+        channel: 3
+        value: true
+      - type: WaitTime
+        duration: 1.0
+      - type: SetDO
+        channel: 3
+        value: false
+  - name: weld_single_seam
+    parameters:
+      - name: approach
+        type: Pose
+      - name: start
+        type: Pose
+      - name: end
+        type: Pose
+    body:
+      - type: Call
+        skill: torch_off
+      - type: MoveJ
+        target: approach
+        speed: 0.4
+        acceleration: 0.5
+        blend_radius: 0.01
+      - type: MoveL
+        target: start
+        speed: 0.05
+        acceleration: 0.2
+      - type: WaitTime
+        duration: 0.2
+      - type: Call
+        skill: torch_on
+      - type: MoveL
+        target: end
+        speed: 0.008
+        acceleration: 0.05
+      - type: Call
+        skill: torch_off
+      - type: MoveL
+        target: approach
+        speed: 0.05
+        acceleration: 0.3
+  - name: weld_sequence
+    entry: true
+    parameters:
+      - name: approach1
+        type: Pose
+      - name: seam1_start
+        type: Pose
+      - name: seam1_end
+        type: Pose
+      - name: approach2
+        type: Pose
+      - name: seam2_start
+        type: Pose
+      - name: seam2_end
+        type: Pose
+    body:
+      - type: Call
+        skill: purge_gas
+      - type: Call
+        skill: home
+      - type: Call
+        skill: weld_single_seam
+        args:
+          approach: approach1
+          start: seam1_start
+          end: seam1_end
+      - type: Call
+        skill: weld_single_seam
+        args:
+          approach: approach2
+          start: seam2_start
+          end: seam2_end
+      - type: Call
+        skill: home
+      - type: SetDO
+        channel: 5
+        value: true

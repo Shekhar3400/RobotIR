@@ -1,0 +1,17 @@
+robotir_version: "0.1"
+metadata:
+  name: "B09 Circular Motion"
+  difficulty: beginner
+skills:
+  - name: arc_move
+    entry: true
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+      - type: MoveC
+        target: [0.5, 0.0, 0.3, 3.14159, 0.0, 0.0]
+        via: [0.4, 0.2, 0.35, 3.14159, 0.0, 0.0]
+        speed: 0.15
+        acceleration: 0.3

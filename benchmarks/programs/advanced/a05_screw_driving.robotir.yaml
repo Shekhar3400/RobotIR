@@ -1,0 +1,90 @@
+robotir_version: "0.1"
+metadata:
+  name: "A05 Screw Driving"
+  difficulty: advanced
+entry_point: drive_screws
+skills:
+  - name: spindle_on
+    body:
+      - type: SetDO
+        channel: 4
+        value: true
+      - type: SetAO
+        channel: 0
+        value: 0.6
+  - name: spindle_off
+    body:
+      - type: SetDO
+        channel: 4
+        value: false
+      - type: SetAO
+        channel: 0
+        value: 0.0
+  - name: drive_one_screw
+    parameters:
+      - name: screw_pose
+        type: Pose
+      - name: approach_pose
+        type: Pose
+    body:
+      - type: MoveL
+        target: approach_pose
+        speed: 0.15
+        acceleration: 0.3
+        blend_radius: 0.005
+      - type: Call
+        skill: spindle_on
+      - type: MoveL
+        target: screw_pose
+        speed: 0.02
+        acceleration: 0.1
+      - type: WaitTime
+        duration: 0.8
+      - type: Call
+        skill: spindle_off
+      - type: MoveL
+        target: approach_pose
+        speed: 0.1
+        acceleration: 0.3
+  - name: drive_screws
+    entry: true
+    parameters:
+      - name: screw1
+        type: Pose
+      - name: screw2
+        type: Pose
+      - name: screw3
+        type: Pose
+      - name: screw4
+        type: Pose
+      - name: approach
+        type: Pose
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+      - type: Call
+        skill: drive_one_screw
+        args:
+          screw_pose: screw1
+          approach_pose: approach
+      - type: Call
+        skill: drive_one_screw
+        args:
+          screw_pose: screw2
+          approach_pose: approach
+      - type: Call
+        skill: drive_one_screw
+        args:
+          screw_pose: screw3
+          approach_pose: approach
+      - type: Call
+        skill: drive_one_screw
+        args:
+          screw_pose: screw4
+          approach_pose: approach
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

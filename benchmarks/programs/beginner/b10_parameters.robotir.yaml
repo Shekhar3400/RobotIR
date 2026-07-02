@@ -1,0 +1,18 @@
+robotir_version: "0.1"
+metadata:
+  name: "B10 Parameterised Skill"
+  difficulty: beginner
+skills:
+  - name: move_to
+    entry: true
+    parameters:
+      - name: target_pose
+        type: Pose
+      - name: speed
+        type: Float
+        default: 0.3
+    body:
+      - type: MoveL
+        target: target_pose
+        speed: 0.3
+        acceleration: 0.4

@@ -1,0 +1,59 @@
+robotir_version: "0.1"
+metadata:
+  name: "I10 Glue Dispensing"
+  difficulty: intermediate
+entry_point: dispense_glue
+skills:
+  - name: glue_on
+    body:
+      - type: SetDO
+        channel: 3
+        value: true
+      - type: WaitTime
+        duration: 0.1
+  - name: glue_off
+    body:
+      - type: SetDO
+        channel: 3
+        value: false
+      - type: WaitTime
+        duration: 0.1
+  - name: dispense_glue
+    entry: true
+    parameters:
+      - name: start_pose
+        type: Pose
+      - name: end_pose
+        type: Pose
+      - name: approach
+        type: Pose
+    body:
+      - type: Call
+        skill: glue_off
+      - type: MoveJ
+        target: approach
+        speed: 0.4
+        acceleration: 0.5
+        blend_radius: 0.01
+      - type: MoveL
+        target: start_pose
+        speed: 0.05
+        acceleration: 0.2
+      - type: WaitTime
+        duration: 0.1
+      - type: Call
+        skill: glue_on
+      - type: MoveL
+        target: end_pose
+        speed: 0.03
+        acceleration: 0.1
+      - type: Call
+        skill: glue_off
+      - type: MoveL
+        target: approach
+        speed: 0.05
+        acceleration: 0.2
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

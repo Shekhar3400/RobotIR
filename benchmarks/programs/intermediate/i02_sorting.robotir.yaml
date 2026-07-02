@@ -1,0 +1,71 @@
+robotir_version: "0.1"
+metadata:
+  name: "I02 Part Sorting"
+  difficulty: intermediate
+entry_point: sort_part
+skills:
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.25
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.25
+  - name: sort_part
+    entry: true
+    parameters:
+      - name: pick_pose
+        type: Pose
+      - name: bin_a_pose
+        type: Pose
+      - name: bin_b_pose
+        type: Pose
+    body:
+      - type: Comment
+        text: Pick the part
+      - type: Call
+        skill: open_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.5
+        acceleration: 0.5
+      - type: MoveL
+        target: pick_pose
+        speed: 0.15
+        acceleration: 0.3
+      - type: Call
+        skill: close_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4
+      - type: Comment
+        text: Sort based on sensor
+      - type: ReadDI
+        channel: 1
+        variable: part_type
+      - type: If
+        condition: "part_type == True"
+        then:
+          - type: MoveL
+            target: bin_a_pose
+            speed: 0.2
+            acceleration: 0.3
+        else:
+          - type: MoveL
+            target: bin_b_pose
+            speed: 0.2
+            acceleration: 0.3
+      - type: Call
+        skill: open_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

@@ -1,0 +1,60 @@
+robotir_version: "0.1"
+metadata:
+  name: "I03 Welding Seam"
+  difficulty: intermediate
+entry_point: weld_seam
+skills:
+  - name: torch_on
+    body:
+      - type: SetDO
+        channel: 2
+        value: true
+      - type: WaitTime
+        duration: 0.5
+  - name: torch_off
+    body:
+      - type: SetDO
+        channel: 2
+        value: false
+      - type: WaitTime
+        duration: 0.2
+  - name: weld_seam
+    entry: true
+    parameters:
+      - name: seam_start
+        type: Pose
+      - name: seam_end
+        type: Pose
+      - name: approach
+        type: Pose
+    body:
+      - type: Call
+        skill: torch_off
+      - type: MoveJ
+        target: approach
+        speed: 0.4
+        acceleration: 0.5
+        blend_radius: 0.01
+      - type: MoveL
+        target: seam_start
+        speed: 0.05
+        acceleration: 0.3
+      - type: WaitTime
+        duration: 0.2
+      - type: Call
+        skill: torch_on
+      - type: MoveL
+        target: seam_end
+        speed: 0.008
+        acceleration: 0.1
+      - type: Call
+        skill: torch_off
+      - type: MoveL
+        target: approach
+        speed: 0.05
+        acceleration: 0.3
+        blend_radius: 0.01
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

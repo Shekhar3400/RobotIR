@@ -1,0 +1,75 @@
+robotir_version: "0.1"
+metadata:
+  name: "I08 Conveyor Feed"
+  difficulty: intermediate
+entry_point: feed_conveyor
+skills:
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.25
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.25
+  - name: start_conveyor
+    body:
+      - type: SetDO
+        channel: 7
+        value: true
+  - name: stop_conveyor
+    body:
+      - type: SetDO
+        channel: 7
+        value: false
+  - name: feed_conveyor
+    entry: true
+    parameters:
+      - name: pick_pose
+        type: Pose
+      - name: drop_pose
+        type: Pose
+    body:
+      - type: Call
+        skill: stop_conveyor
+      - type: Loop
+        count: 5
+        body:
+          - type: Call
+            skill: open_gripper
+          - type: MoveJ
+            target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+            speed: 0.5
+            acceleration: 0.5
+          - type: WaitDI
+            channel: 2
+            value: true
+            timeout: 5.0
+          - type: MoveL
+            target: pick_pose
+            speed: 0.15
+            acceleration: 0.3
+          - type: Call
+            skill: close_gripper
+          - type: MoveJ
+            target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+            speed: 0.5
+            acceleration: 0.5
+          - type: MoveL
+            target: drop_pose
+            speed: 0.2
+            acceleration: 0.3
+          - type: Call
+            skill: open_gripper
+      - type: Call
+        skill: start_conveyor
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

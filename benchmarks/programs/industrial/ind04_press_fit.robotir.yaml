@@ -1,0 +1,76 @@
+robotir_version: "0.1"
+metadata:
+  name: "IND04 Press Fit Assembly"
+  difficulty: industrial
+  payload_kg: "4.5"
+entry_point: press_fit
+skills:
+  - name: home
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.3
+        acceleration: 0.4
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.3
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.4
+  - name: press_fit
+    entry: true
+    parameters:
+      - name: part_pick
+        type: Pose
+      - name: fixture_approach
+        type: Pose
+      - name: press_target
+        type: Pose
+    body:
+      - type: Call
+        skill: open_gripper
+      - type: Call
+        skill: home
+      - type: MoveL
+        target: part_pick
+        speed: 0.1
+        acceleration: 0.2
+      - type: Call
+        skill: close_gripper
+      - type: Call
+        skill: home
+      - type: MoveL
+        target: fixture_approach
+        speed: 0.1
+        acceleration: 0.2
+      - type: SetAO
+        channel: 0
+        value: 0.5
+      - type: MoveL
+        target: press_target
+        speed: 0.01
+        acceleration: 0.05
+      - type: WaitTime
+        duration: 0.5
+      - type: SetAO
+        channel: 0
+        value: 0.0
+      - type: Call
+        skill: open_gripper
+      - type: MoveL
+        target: fixture_approach
+        speed: 0.05
+        acceleration: 0.2
+      - type: Call
+        skill: home
+      - type: SetDO
+        channel: 5
+        value: true

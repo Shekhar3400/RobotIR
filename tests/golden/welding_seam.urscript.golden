@@ -1,0 +1,53 @@
+# ============================================================
+# RobotIR-generated URScript
+# Program  : Welding Seam Skill
+# Author   : RobotIR Team
+# Robot    : ur5e (Universal Robots UR5e)
+# RobotIR  : v0.1
+# Generated: TIMESTAMP
+# WARNING   : Do not edit manually — regenerate from source.
+# ============================================================
+
+def torch_on():
+  # RobotIR skill: torch_on
+  
+  # Energise welding torch (digital output 2 = torch trigger)
+  set_digital_out(2, True)
+  sleep(0.5000)
+end
+
+
+def torch_off():
+  # RobotIR skill: torch_off
+  
+  set_digital_out(2, False)
+  sleep(0.2000)
+end
+
+
+def weld_seam(seam_start, seam_end, weld_speed, approach_pose):
+  # RobotIR skill: weld_seam
+  
+  # === Pre-weld Setup ===
+  torch_off()
+  movej(approach_pose, a=1.5708, v=1.2566, r=0.0100)
+  # === Approach Seam Start ===
+  movel(seam_start, a=0.3900, v=0.0500)
+  sleep(0.2000)
+  # === Welding Pass ===
+  torch_on()
+  movel(seam_end, a=0.1300, v=0.0080)
+  # === Weld Complete ===
+  torch_off()
+  # === Retract ===
+  movel(approach_pose, a=0.3900, v=0.0500, r=0.0100)
+  movej([0.000000, -1.570800, 1.570800, -1.570800, -1.570800, 0.000000], a=1.2566, v=1.2566)
+  # Weld seam skill complete.
+end
+
+def main():
+  # Entry point — calls the primary skill
+  weld_seam(weld_speed=0.008)
+end
+
+main()

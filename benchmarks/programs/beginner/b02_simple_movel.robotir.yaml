@@ -1,0 +1,16 @@
+robotir_version: "0.1"
+metadata:
+  name: "B02 Simple MoveL"
+  difficulty: beginner
+skills:
+  - name: simple_move
+    entry: true
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+      - type: MoveL
+        target: [0.4, 0.0, 0.4, 3.14159, 0.0, 0.0]
+        speed: 0.2
+        acceleration: 0.3

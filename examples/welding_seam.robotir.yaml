@@ -1,0 +1,129 @@
+robotir_version: "0.1"
+
+metadata:
+  name: "Welding Seam Skill"
+  author: "RobotIR Team"
+  description: >
+    Follows a linear weld seam with configurable speed and torch I/O control.
+    Designed for collaborative robot welding cells with an arc welding torch
+    mounted as the TCP tool.
+  version: "1.0.0"
+  tags: [welding, manufacturing, continuous-path]
+
+entry_point: weld_seam
+
+skills:
+  # ----------------------------------------------------------------
+  # Sub-skill: torch on
+  # ----------------------------------------------------------------
+  - name: torch_on
+    body:
+      - type: Comment
+        text: "Energise welding torch (digital output 2 = torch trigger)"
+      - type: SetDO
+        channel: 2
+        value: true
+      - type: WaitTime
+        duration: 0.5
+        # Allow arc to establish before starting motion
+
+  # ----------------------------------------------------------------
+  # Sub-skill: torch off
+  # ----------------------------------------------------------------
+  - name: torch_off
+    body:
+      - type: SetDO
+        channel: 2
+        value: false
+      - type: WaitTime
+        duration: 0.2
+
+  # ----------------------------------------------------------------
+  # Main skill: weld_seam
+  # ----------------------------------------------------------------
+  - name: weld_seam
+    entry: true
+    parameters:
+      - name: seam_start
+        type: Pose
+        description: "Seam start pose (robot base frame)"
+      - name: seam_end
+        type: Pose
+        description: "Seam end pose (robot base frame)"
+      - name: weld_speed
+        type: Float
+        default: 0.008
+        description: "Welding speed in m/s (fraction of max TCP speed)"
+      - name: approach_pose
+        type: Pose
+        description: "Pre-weld approach pose above seam start"
+
+    body:
+      - type: Comment
+        text: "=== Pre-weld Setup ==="
+
+      # Ensure torch is off at start
+      - type: Call
+        skill: torch_off
+
+      # Move to approach position
+      - type: MoveJ
+        target: approach_pose
+        speed: 0.4
+        acceleration: 0.5
+        blend_radius: 0.01
+
+      - type: Comment
+        text: "=== Approach Seam Start ==="
+
+      # Slow linear approach to seam start
+      - type: MoveL
+        target: seam_start
+        speed: 0.05
+        acceleration: 0.3
+        blend_radius: 0.0
+
+      # Wait for stable positioning
+      - type: WaitTime
+        duration: 0.2
+
+      - type: Comment
+        text: "=== Welding Pass ==="
+
+      # Ignite arc
+      - type: Call
+        skill: torch_on
+
+      # Weld seam — slow, precise linear move
+      - type: MoveL
+        target: seam_end
+        speed: 0.008
+        acceleration: 0.1
+        blend_radius: 0.0
+
+      - type: Comment
+        text: "=== Weld Complete ==="
+
+      # Kill arc immediately at seam end
+      - type: Call
+        skill: torch_off
+
+      - type: Comment
+        text: "=== Retract ==="
+
+      # Retract to approach position
+      - type: MoveL
+        target: approach_pose
+        speed: 0.05
+        acceleration: 0.3
+        blend_radius: 0.01
+
+      # Fast return to safe home
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4
+        blend_radius: 0.0
+
+      - type: Comment
+        text: "Weld seam skill complete."

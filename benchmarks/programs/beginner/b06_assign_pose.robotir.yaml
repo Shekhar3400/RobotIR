@@ -1,0 +1,16 @@
+robotir_version: "0.1"
+metadata:
+  name: "B06 Assign Pose"
+  difficulty: beginner
+skills:
+  - name: move_to_assigned
+    entry: true
+    body:
+      - type: Assign
+        variable: target
+        value: [0.3, 0.1, 0.4, 3.14159, 0.0, 0.0]
+        type_hint: Pose
+      - type: MoveL
+        target: target
+        speed: 0.2
+        acceleration: 0.3

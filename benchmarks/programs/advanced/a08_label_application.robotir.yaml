@@ -1,0 +1,77 @@
+robotir_version: "0.1"
+metadata:
+  name: "A08 Label Application"
+  difficulty: advanced
+entry_point: apply_label
+skills:
+  - name: vacuum_on
+    body:
+      - type: SetDO
+        channel: 1
+        value: true
+      - type: WaitTime
+        duration: 0.2
+  - name: vacuum_off
+    body:
+      - type: SetDO
+        channel: 1
+        value: false
+      - type: WaitTime
+        duration: 0.2
+  - name: dispense_label
+    body:
+      - type: SetDO
+        channel: 2
+        value: true
+      - type: WaitTime
+        duration: 0.3
+      - type: SetDO
+        channel: 2
+        value: false
+  - name: apply_label
+    entry: true
+    parameters:
+      - name: label_pick
+        type: Pose
+      - name: label_place
+        type: Pose
+      - name: press_pose
+        type: Pose
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+      - type: Call
+        skill: dispense_label
+      - type: MoveL
+        target: label_pick
+        speed: 0.05
+        acceleration: 0.2
+      - type: Call
+        skill: vacuum_on
+      - type: WaitDI
+        channel: 3
+        value: true
+        timeout: 2.0
+      - type: MoveL
+        target: label_place
+        speed: 0.1
+        acceleration: 0.2
+        blend_radius: 0.005
+      - type: MoveL
+        target: press_pose
+        speed: 0.03
+        acceleration: 0.1
+      - type: WaitTime
+        duration: 0.3
+      - type: Call
+        skill: vacuum_off
+      - type: MoveL
+        target: label_place
+        speed: 0.05
+        acceleration: 0.2
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

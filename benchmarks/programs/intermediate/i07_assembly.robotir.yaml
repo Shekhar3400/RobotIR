@@ -1,0 +1,102 @@
+robotir_version: "0.1"
+metadata:
+  name: "I07 Assembly Task"
+  difficulty: intermediate
+entry_point: assemble
+skills:
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.3
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.3
+  - name: verify_grasp
+    body:
+      - type: WaitDI
+        channel: 1
+        value: true
+        timeout: 2.0
+  - name: assemble
+    entry: true
+    parameters:
+      - name: part_a_pose
+        type: Pose
+      - name: part_b_pose
+        type: Pose
+      - name: assembly_pose
+        type: Pose
+    body:
+      - type: Comment
+        text: Pick part A
+      - type: Call
+        skill: open_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.5
+        acceleration: 0.5
+      - type: MoveL
+        target: part_a_pose
+        speed: 0.1
+        acceleration: 0.2
+      - type: Call
+        skill: close_gripper
+      - type: Call
+        skill: verify_grasp
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+      - type: Comment
+        text: Place part A at assembly
+      - type: MoveL
+        target: assembly_pose
+        speed: 0.08
+        acceleration: 0.2
+      - type: Call
+        skill: open_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.5
+        acceleration: 0.5
+      - type: Comment
+        text: Pick part B
+      - type: MoveL
+        target: part_b_pose
+        speed: 0.1
+        acceleration: 0.2
+      - type: Call
+        skill: close_gripper
+      - type: Call
+        skill: verify_grasp
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+      - type: Comment
+        text: Mate part B onto A
+      - type: MoveL
+        target: assembly_pose
+        speed: 0.05
+        acceleration: 0.1
+      - type: SetAO
+        channel: 0
+        value: 0.8
+      - type: WaitTime
+        duration: 1.0
+      - type: SetAO
+        channel: 0
+        value: 0.0
+      - type: Call
+        skill: open_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

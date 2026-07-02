@@ -1,0 +1,54 @@
+robotir_version: "0.1"
+metadata:
+  name: "I05 Tool Change"
+  difficulty: intermediate
+entry_point: change_tool
+skills:
+  - name: release_tool
+    body:
+      - type: SetDO
+        channel: 4
+        value: false
+      - type: WaitTime
+        duration: 0.5
+  - name: grab_tool
+    body:
+      - type: SetDO
+        channel: 4
+        value: true
+      - type: WaitTime
+        duration: 0.5
+      - type: WaitDI
+        channel: 5
+        value: true
+        timeout: 3.0
+  - name: change_tool
+    entry: true
+    parameters:
+      - name: tool_rack_pose
+        type: Pose
+      - name: new_tool_pose
+        type: Pose
+    body:
+      - type: Comment
+        text: Approach tool rack
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+      - type: MoveL
+        target: tool_rack_pose
+        speed: 0.1
+        acceleration: 0.2
+      - type: Call
+        skill: release_tool
+      - type: MoveL
+        target: new_tool_pose
+        speed: 0.08
+        acceleration: 0.2
+      - type: Call
+        skill: grab_tool
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.3
+        acceleration: 0.4

@@ -1,0 +1,73 @@
+robotir_version: "0.1"
+metadata:
+  name: "I01 Pick and Place"
+  difficulty: intermediate
+entry_point: pick_and_place
+skills:
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.3
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.3
+  - name: pick_and_place
+    entry: true
+    parameters:
+      - name: pick_pose
+        type: Pose
+      - name: place_pose
+        type: Pose
+    body:
+      - type: Call
+        skill: open_gripper
+      - type: Assign
+        variable: pre_pick
+        value: [0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]
+        type_hint: Pose
+      - type: MoveJ
+        target: pre_pick
+        speed: 0.5
+        acceleration: 0.5
+        blend_radius: 0.02
+      - type: MoveL
+        target: pick_pose
+        speed: 0.15
+        acceleration: 0.3
+      - type: Call
+        skill: close_gripper
+      - type: MoveL
+        target: pre_pick
+        speed: 0.15
+        acceleration: 0.3
+        blend_radius: 0.02
+      - type: Assign
+        variable: pre_place
+        value: [0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]
+        type_hint: Pose
+      - type: MoveJ
+        target: pre_place
+        speed: 0.5
+        acceleration: 0.5
+        blend_radius: 0.02
+      - type: MoveL
+        target: place_pose
+        speed: 0.15
+        acceleration: 0.3
+      - type: Call
+        skill: open_gripper
+      - type: MoveL
+        target: pre_place
+        speed: 0.2
+        acceleration: 0.3
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

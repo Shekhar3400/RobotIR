@@ -1,0 +1,21 @@
+robotir_version: "0.1"
+metadata:
+  name: "B07 Skill Call"
+  difficulty: beginner
+skills:
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.3
+  - name: main
+    entry: true
+    body:
+      - type: Call
+        skill: open_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

@@ -1,0 +1,21 @@
+robotir_version: "0.1"
+metadata:
+  name: "B05 Loop"
+  difficulty: beginner
+skills:
+  - name: blink_signal
+    entry: true
+    body:
+      - type: Loop
+        count: 5
+        body:
+          - type: SetDO
+            channel: 0
+            value: true
+          - type: WaitTime
+            duration: 0.5
+          - type: SetDO
+            channel: 0
+            value: false
+          - type: WaitTime
+            duration: 0.5

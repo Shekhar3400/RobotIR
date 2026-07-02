@@ -1,0 +1,149 @@
+robotir_version: "0.1"
+
+metadata:
+  name: "Pick and Place"
+  author: "RobotIR Team"
+  description: "Pick an object from a bin and place it on a conveyor belt."
+  version: "1.0.0"
+  tags: [assembly, pick-place, ur5e]
+
+entry_point: pick_and_place
+
+skills:
+  # ----------------------------------------------------------------
+  # Sub-skill: open gripper
+  # ----------------------------------------------------------------
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.3
+
+  # ----------------------------------------------------------------
+  # Sub-skill: close gripper
+  # ----------------------------------------------------------------
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.3
+      - type: Comment
+        text: "Verify grasp by checking gripper DI feedback"
+      - type: If
+        condition: get_digital_in(1) == False
+        then:
+          - type: Comment
+            text: "Grasp failure — object not detected"
+          - type: SetDO
+            channel: 1
+            value: true
+        else: []
+
+  # ----------------------------------------------------------------
+  # Main skill: pick_and_place
+  # ----------------------------------------------------------------
+  - name: pick_and_place
+    entry: true
+    parameters:
+      - name: pick_pose
+        type: Pose
+        description: "Target pick pose in robot base frame [x, y, z, rx, ry, rz]"
+      - name: place_pose
+        type: Pose
+        description: "Target place pose in robot base frame [x, y, z, rx, ry, rz]"
+      - name: approach_height
+        type: Float
+        default: 0.1
+        description: "Vertical approach offset in metres"
+      - name: travel_speed
+        type: Float
+        default: 0.5
+        description: "Speed fraction [0, 1] for transit moves"
+
+    body:
+      - type: Comment
+        text: "=== Pick Phase ==="
+
+      # Open gripper before approaching
+      - type: Call
+        skill: open_gripper
+
+      # Move to pre-pick approach pose (above bin)
+      - type: Assign
+        variable: pre_pick
+        value: [0.400, -0.200, 0.350, 3.14159, 0.0, 0.0]
+        type_hint: Pose
+
+      - type: MoveJ
+        target: pre_pick
+        speed: 0.5
+        acceleration: 0.5
+        blend_radius: 0.02
+
+      # Linear descent to pick pose
+      - type: MoveL
+        target: pick_pose
+        speed: 0.15
+        acceleration: 0.3
+        blend_radius: 0.0
+
+      # Close gripper to grasp
+      - type: Call
+        skill: close_gripper
+
+      # Retract vertically
+      - type: MoveL
+        target: pre_pick
+        speed: 0.15
+        acceleration: 0.3
+        blend_radius: 0.02
+
+      - type: Comment
+        text: "=== Transit Phase ==="
+
+      # Fast transit to pre-place position
+      - type: Assign
+        variable: pre_place
+        value: [0.200, 0.400, 0.350, 3.14159, 0.0, 0.0]
+        type_hint: Pose
+
+      - type: MoveJ
+        target: pre_place
+        speed: 0.6
+        acceleration: 0.5
+        blend_radius: 0.02
+
+      - type: Comment
+        text: "=== Place Phase ==="
+
+      # Linear descent to place pose
+      - type: MoveL
+        target: place_pose
+        speed: 0.15
+        acceleration: 0.3
+        blend_radius: 0.0
+
+      # Release object
+      - type: Call
+        skill: open_gripper
+
+      # Retract from place location
+      - type: MoveL
+        target: pre_place
+        speed: 0.2
+        acceleration: 0.3
+        blend_radius: 0.0
+
+      - type: Comment
+        text: "=== Return to Home ==="
+
+      # Return to home position
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4
+        blend_radius: 0.0

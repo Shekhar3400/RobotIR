@@ -1,0 +1,84 @@
+robotir_version: "0.1"
+metadata:
+  name: "I09 Nested Conditionals"
+  difficulty: intermediate
+entry_point: route_part
+skills:
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.25
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.25
+  - name: route_part
+    entry: true
+    parameters:
+      - name: pick_pose
+        type: Pose
+      - name: bin_ok
+        type: Pose
+      - name: bin_rework
+        type: Pose
+      - name: bin_scrap
+        type: Pose
+    body:
+      - type: Call
+        skill: open_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.5
+        acceleration: 0.5
+      - type: MoveL
+        target: pick_pose
+        speed: 0.15
+        acceleration: 0.3
+      - type: Call
+        skill: close_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4
+      - type: ReadDI
+        channel: 1
+        variable: grade_high
+      - type: ReadDI
+        channel: 2
+        variable: grade_low
+      - type: If
+        condition: "grade_high == True"
+        then:
+          - type: MoveL
+            target: bin_ok
+            speed: 0.2
+            acceleration: 0.3
+          - type: Call
+            skill: open_gripper
+        else:
+          - type: If
+            condition: "grade_low == True"
+            then:
+              - type: MoveL
+                target: bin_rework
+                speed: 0.2
+                acceleration: 0.3
+              - type: Call
+                skill: open_gripper
+            else:
+              - type: MoveL
+                target: bin_scrap
+                speed: 0.2
+                acceleration: 0.3
+              - type: Call
+                skill: open_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

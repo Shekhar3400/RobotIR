@@ -1,0 +1,75 @@
+robotir_version: "0.1"
+metadata:
+  name: "A03 Force-Guided Insertion"
+  difficulty: advanced
+entry_point: insert_part
+skills:
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.3
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.3
+  - name: insert_part
+    entry: true
+    parameters:
+      - name: pick_pose
+        type: Pose
+      - name: insert_approach
+        type: Pose
+      - name: insert_final
+        type: Pose
+    body:
+      - type: Comment
+        text: Pick part for insertion
+      - type: Call
+        skill: open_gripper
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+      - type: MoveL
+        target: pick_pose
+        speed: 0.15
+        acceleration: 0.3
+      - type: Call
+        skill: close_gripper
+      - type: Comment
+        text: Approach insertion point
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.5
+      - type: MoveL
+        target: insert_approach
+        speed: 0.1
+        acceleration: 0.2
+      - type: Comment
+        text: Force-controlled insertion
+      - type: WaitCondition
+        condition: "force_z < 5.0"
+        timeout: 3.0
+      - type: MoveL
+        target: insert_final
+        speed: 0.02
+        acceleration: 0.05
+      - type: WaitTime
+        duration: 0.5
+      - type: Call
+        skill: open_gripper
+      - type: MoveL
+        target: insert_approach
+        speed: 0.05
+        acceleration: 0.2
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.4
+        acceleration: 0.4

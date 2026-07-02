@@ -1,0 +1,42 @@
+robot_id: irb2600
+manufacturer: ABB
+model: IRB 2600
+dof: 6
+supported_motion_types:
+  - MoveJ
+  - MoveL
+  - MoveC
+max_tcp_speed: 2.5          # m/s
+max_tcp_acceleration: 5.0   # m/s²
+max_payload_kg: 20.0
+has_force_control: false
+io_channels:
+  - index: 0
+    name: do0
+    type: digital_out
+  - index: 1
+    name: do1
+    type: digital_out
+  - index: 2
+    name: do2
+    type: digital_out
+  - index: 3
+    name: do3
+    type: digital_out
+  - index: 0
+    name: di0
+    type: digital_in
+  - index: 1
+    name: di1
+    type: digital_in
+  - index: 2
+    name: di2
+    type: digital_in
+  - index: 0
+    name: ao0
+    type: analog_out
+  - index: 0
+    name: ai0
+    type: analog_in
+robotware_version: "6.x"
+controller: IRC5

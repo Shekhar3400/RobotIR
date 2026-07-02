@@ -1,0 +1,1027 @@
+[
+  {
+    "sim_time": 0.0,
+    "skill": "pick_and_place",
+    "instruction": "CommentNode",
+    "index": 1,
+    "state": {
+      "joint_angles": [
+        0.0,
+        -1.5708,
+        1.5708,
+        -1.5708,
+        -1.5708,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.39219843888783107,
+        -0.0,
+        0.7207999999971328,
+        -1.5708,
+        -1.5708,
+        0.0
+      ],
+      "velocity": 0.0,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "CommentNode",
+      "instruction_index": 1,
+      "execution_time": 0.0,
+      "digital_outputs": {},
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {},
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 0.0,
+    "skill": "pick_and_place",
+    "instruction": "SkillCallNode",
+    "index": 2,
+    "state": {
+      "joint_angles": [
+        0.0,
+        -1.5708,
+        1.5708,
+        -1.5708,
+        -1.5708,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.39219843888783107,
+        -0.0,
+        0.7207999999971328,
+        -1.5708,
+        -1.5708,
+        0.0
+      ],
+      "velocity": 0.0,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "CommentNode",
+      "instruction_index": 2,
+      "execution_time": 0.0,
+      "digital_outputs": {},
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {},
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 0.0001,
+    "skill": "open_gripper",
+    "instruction": "IONode",
+    "index": 3,
+    "state": {
+      "joint_angles": [
+        0.0,
+        -1.5708,
+        1.5708,
+        -1.5708,
+        -1.5708,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.39219843888783107,
+        -0.0,
+        0.7207999999971328,
+        -1.5708,
+        -1.5708,
+        0.0
+      ],
+      "velocity": 0.0,
+      "status": "RUNNING",
+      "current_skill": "open_gripper",
+      "current_instruction": "IONode",
+      "instruction_index": 3,
+      "execution_time": 0.0001,
+      "digital_outputs": {
+        "0": false
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {},
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 0.6015,
+    "skill": "open_gripper",
+    "instruction": "WaitNode",
+    "index": 4,
+    "state": {
+      "joint_angles": [
+        0.0,
+        -1.5708,
+        1.5708,
+        -1.5708,
+        -1.5708,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.39219843888783107,
+        -0.0,
+        0.7207999999971328,
+        -1.5708,
+        -1.5708,
+        0.0
+      ],
+      "velocity": 0.0,
+      "status": "RUNNING",
+      "current_skill": "open_gripper",
+      "current_instruction": "WaitNode",
+      "instruction_index": 4,
+      "execution_time": 0.6015,
+      "digital_outputs": {
+        "0": false
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {},
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 0.6015,
+    "skill": "pick_and_place",
+    "instruction": "AssignNode",
+    "index": 5,
+    "state": {
+      "joint_angles": [
+        0.0,
+        -1.5708,
+        1.5708,
+        -1.5708,
+        -1.5708,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.39219843888783107,
+        -0.0,
+        0.7207999999971328,
+        -1.5708,
+        -1.5708,
+        0.0
+      ],
+      "velocity": 0.0,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "AssignNode",
+      "instruction_index": 5,
+      "execution_time": 0.6015,
+      "digital_outputs": {
+        "0": false
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 41.2325,
+    "skill": "pick_and_place",
+    "instruction": "MotionNode",
+    "index": 6,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.7408317506328971,
+        -0.3132186403935098,
+        0.32162483003175546,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.5,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "MotionNode",
+      "instruction_index": 6,
+      "execution_time": 41.2325,
+      "digital_outputs": {
+        "0": false
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 41.2326,
+    "skill": "pick_and_place",
+    "instruction": "MotionNode",
+    "index": 7,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.7408317506328971,
+        -0.3132186403935098,
+        0.32162483003175546,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "MotionNode",
+      "instruction_index": 7,
+      "execution_time": 41.2326,
+      "digital_outputs": {
+        "0": false
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 41.2326,
+    "skill": "pick_and_place",
+    "instruction": "SkillCallNode",
+    "index": 8,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.7408317506328971,
+        -0.3132186403935098,
+        0.32162483003175546,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "MotionNode",
+      "instruction_index": 8,
+      "execution_time": 41.2326,
+      "digital_outputs": {
+        "0": false
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 44.5439,
+    "skill": "close_gripper",
+    "instruction": "IONode",
+    "index": 9,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.7408317506328971,
+        -0.3132186403935098,
+        0.32162483003175546,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "close_gripper",
+      "current_instruction": "IONode",
+      "instruction_index": 9,
+      "execution_time": 44.5439,
+      "digital_outputs": {
+        "0": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 48.4567,
+    "skill": "close_gripper",
+    "instruction": "WaitNode",
+    "index": 10,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.7408317506328971,
+        -0.3132186403935098,
+        0.32162483003175546,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "close_gripper",
+      "current_instruction": "WaitNode",
+      "instruction_index": 10,
+      "execution_time": 48.4567,
+      "digital_outputs": {
+        "0": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 48.4568,
+    "skill": "close_gripper",
+    "instruction": "CommentNode",
+    "index": 11,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.7408317506328971,
+        -0.3132186403935098,
+        0.32162483003175546,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "close_gripper",
+      "current_instruction": "CommentNode",
+      "instruction_index": 11,
+      "execution_time": 48.4568,
+      "digital_outputs": {
+        "0": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 48.4569,
+    "skill": "close_gripper",
+    "instruction": "IfNode",
+    "index": 12,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.7408317506328971,
+        -0.3132186403935098,
+        0.32162483003175546,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "close_gripper",
+      "current_instruction": "CommentNode",
+      "instruction_index": 12,
+      "execution_time": 48.4569,
+      "digital_outputs": {
+        "0": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 48.4569,
+    "skill": "__if_branch_12",
+    "instruction": "CommentNode",
+    "index": 13,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.7408317506328971,
+        -0.3132186403935098,
+        0.32162483003175546,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "__if_branch_12",
+      "current_instruction": "CommentNode",
+      "instruction_index": 13,
+      "execution_time": 48.4569,
+      "digital_outputs": {
+        "0": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 52.0693,
+    "skill": "__if_branch_12",
+    "instruction": "IONode",
+    "index": 14,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.7408317506328971,
+        -0.3132186403935098,
+        0.32162483003175546,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "__if_branch_12",
+      "current_instruction": "IONode",
+      "instruction_index": 14,
+      "execution_time": 52.0693,
+      "digital_outputs": {
+        "0": true,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 212.3387,
+    "skill": "pick_and_place",
+    "instruction": "MotionNode",
+    "index": 15,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        0.4,
+        -0.2,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "MotionNode",
+      "instruction_index": 15,
+      "execution_time": 212.3387,
+      "digital_outputs": {
+        "0": true,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 212.3388,
+    "skill": "pick_and_place",
+    "instruction": "CommentNode",
+    "index": 16,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        0.4,
+        -0.2,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "CommentNode",
+      "instruction_index": 16,
+      "execution_time": 212.3388,
+      "digital_outputs": {
+        "0": true,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 212.3388,
+    "skill": "pick_and_place",
+    "instruction": "AssignNode",
+    "index": 17,
+    "state": {
+      "joint_angles": [
+        0.4,
+        -0.19999999999999996,
+        0.34999999999999987,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        0.4,
+        -0.2,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "AssignNode",
+      "instruction_index": 17,
+      "execution_time": 212.3388,
+      "digital_outputs": {
+        "0": true,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]",
+        "pre_place": "[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 441.4308,
+    "skill": "pick_and_place",
+    "instruction": "MotionNode",
+    "index": 18,
+    "state": {
+      "joint_angles": [
+        0.2,
+        0.4,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.6648960785793071,
+        -0.13478110769838844,
+        -0.13704151716232812,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.6,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "MotionNode",
+      "instruction_index": 18,
+      "execution_time": 441.4308,
+      "digital_outputs": {
+        "0": true,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]",
+        "pre_place": "[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 441.4309,
+    "skill": "pick_and_place",
+    "instruction": "CommentNode",
+    "index": 19,
+    "state": {
+      "joint_angles": [
+        0.2,
+        0.4,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.6648960785793071,
+        -0.13478110769838844,
+        -0.13704151716232812,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.6,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "CommentNode",
+      "instruction_index": 19,
+      "execution_time": 441.4309,
+      "digital_outputs": {
+        "0": true,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]",
+        "pre_place": "[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 441.4313,
+    "skill": "pick_and_place",
+    "instruction": "MotionNode",
+    "index": 20,
+    "state": {
+      "joint_angles": [
+        0.2,
+        0.4,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.6648960785793071,
+        -0.13478110769838844,
+        -0.13704151716232812,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "MotionNode",
+      "instruction_index": 20,
+      "execution_time": 441.4313,
+      "digital_outputs": {
+        "0": true,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]",
+        "pre_place": "[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 441.4313,
+    "skill": "pick_and_place",
+    "instruction": "SkillCallNode",
+    "index": 21,
+    "state": {
+      "joint_angles": [
+        0.2,
+        0.4,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.6648960785793071,
+        -0.13478110769838844,
+        -0.13704151716232812,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "MotionNode",
+      "instruction_index": 21,
+      "execution_time": 441.4313,
+      "digital_outputs": {
+        "0": true,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "CLOSED",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]",
+        "pre_place": "[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 453.0257,
+    "skill": "open_gripper",
+    "instruction": "IONode",
+    "index": 22,
+    "state": {
+      "joint_angles": [
+        0.2,
+        0.4,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.6648960785793071,
+        -0.13478110769838844,
+        -0.13704151716232812,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "open_gripper",
+      "current_instruction": "IONode",
+      "instruction_index": 22,
+      "execution_time": 453.0257,
+      "digital_outputs": {
+        "0": false,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]",
+        "pre_place": "[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 465.2202,
+    "skill": "open_gripper",
+    "instruction": "WaitNode",
+    "index": 23,
+    "state": {
+      "joint_angles": [
+        0.2,
+        0.4,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.6648960785793071,
+        -0.13478110769838844,
+        -0.13704151716232812,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.15,
+      "status": "RUNNING",
+      "current_skill": "open_gripper",
+      "current_instruction": "WaitNode",
+      "instruction_index": 23,
+      "execution_time": 465.2202,
+      "digital_outputs": {
+        "0": false,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]",
+        "pre_place": "[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 768.0643,
+    "skill": "pick_and_place",
+    "instruction": "MotionNode",
+    "index": 24,
+    "state": {
+      "joint_angles": [
+        0.2,
+        0.4,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        0.20000000000000007,
+        0.4,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.2,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "MotionNode",
+      "instruction_index": 24,
+      "execution_time": 768.0643,
+      "digital_outputs": {
+        "0": false,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]",
+        "pre_place": "[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 768.0644,
+    "skill": "pick_and_place",
+    "instruction": "CommentNode",
+    "index": 25,
+    "state": {
+      "joint_angles": [
+        0.2,
+        0.4,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "tcp_pose": [
+        0.20000000000000007,
+        0.4,
+        0.35,
+        3.14159,
+        0.0,
+        0.0
+      ],
+      "velocity": 0.2,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "CommentNode",
+      "instruction_index": 25,
+      "execution_time": 768.0644,
+      "digital_outputs": {
+        "0": false,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]",
+        "pre_place": "[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  },
+  {
+    "sim_time": 1162.2662,
+    "skill": "pick_and_place",
+    "instruction": "MotionNode",
+    "index": 26,
+    "state": {
+      "joint_angles": [
+        0.0,
+        -1.5708000000000002,
+        1.5708000000000002,
+        -1.5708000000000002,
+        -1.5708,
+        0.0
+      ],
+      "tcp_pose": [
+        -0.39219843888783096,
+        -0.0,
+        0.7207999999971328,
+        -1.5708000000000002,
+        -1.5708,
+        0.0
+      ],
+      "velocity": 0.4,
+      "status": "RUNNING",
+      "current_skill": "pick_and_place",
+      "current_instruction": "MotionNode",
+      "instruction_index": 26,
+      "execution_time": 1162.2662,
+      "digital_outputs": {
+        "0": false,
+        "1": true
+      },
+      "analog_outputs": {},
+      "gripper": "OPEN",
+      "variables": {
+        "pre_pick": "[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]",
+        "pre_place": "[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]"
+      },
+      "error": ""
+    }
+  }
+]

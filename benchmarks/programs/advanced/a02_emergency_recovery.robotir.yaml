@@ -1,0 +1,72 @@
+robotir_version: "0.1"
+metadata:
+  name: "A02 Emergency Recovery"
+  difficulty: advanced
+entry_point: safe_operation
+skills:
+  - name: emergency_stop
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: SetDO
+        channel: 1
+        value: false
+      - type: Comment
+        text: Signal emergency state
+      - type: SetDO
+        channel: 6
+        value: true
+  - name: recovery_home
+    body:
+      - type: Comment
+        text: Slow return to safe home
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.1
+        acceleration: 0.2
+      - type: SetDO
+        channel: 6
+        value: false
+  - name: safe_operation
+    entry: true
+    parameters:
+      - name: work_pose
+        type: Pose
+    body:
+      - type: Comment
+        text: Check safety before start
+      - type: ReadDI
+        channel: 3
+        variable: estop_ok
+      - type: If
+        condition: "estop_ok == False"
+        then:
+          - type: Call
+            skill: emergency_stop
+        else:
+          - type: MoveJ
+            target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+            speed: 0.3
+            acceleration: 0.4
+          - type: MoveL
+            target: work_pose
+            speed: 0.2
+            acceleration: 0.3
+          - type: WaitTime
+            duration: 2.0
+          - type: ReadDI
+            channel: 3
+            variable: still_ok
+          - type: If
+            condition: "still_ok == False"
+            then:
+              - type: Call
+                skill: emergency_stop
+              - type: Call
+                skill: recovery_home
+            else:
+              - type: MoveJ
+                target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+                speed: 0.4
+                acceleration: 0.4

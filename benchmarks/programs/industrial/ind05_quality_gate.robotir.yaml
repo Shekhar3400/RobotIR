@@ -1,0 +1,133 @@
+robotir_version: "0.1"
+metadata:
+  name: "IND05 Quality Gate"
+  difficulty: industrial
+entry_point: quality_gate
+skills:
+  - name: home
+    body:
+      - type: MoveJ
+        target: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+        speed: 0.5
+        acceleration: 0.5
+  - name: open_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: false
+      - type: WaitTime
+        duration: 0.3
+  - name: close_gripper
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 0.3
+  - name: inspect_top
+    parameters:
+      - name: top_pose
+        type: Pose
+    body:
+      - type: MoveL
+        target: top_pose
+        speed: 0.08
+        acceleration: 0.2
+      - type: SetDO
+        channel: 3
+        value: true
+      - type: WaitTime
+        duration: 0.2
+      - type: SetDO
+        channel: 3
+        value: false
+  - name: inspect_side
+    parameters:
+      - name: side_pose
+        type: Pose
+    body:
+      - type: MoveL
+        target: side_pose
+        speed: 0.08
+        acceleration: 0.2
+      - type: SetDO
+        channel: 3
+        value: true
+      - type: WaitTime
+        duration: 0.2
+      - type: SetDO
+        channel: 3
+        value: false
+  - name: quality_gate
+    entry: true
+    parameters:
+      - name: pick_pose
+        type: Pose
+      - name: inspect_top_pose
+        type: Pose
+      - name: inspect_side_pose
+        type: Pose
+      - name: accept_bin
+        type: Pose
+      - name: reject_bin
+        type: Pose
+    body:
+      - type: Call
+        skill: open_gripper
+      - type: Call
+        skill: home
+      - type: MoveL
+        target: pick_pose
+        speed: 0.12
+        acceleration: 0.3
+      - type: Call
+        skill: close_gripper
+      - type: Call
+        skill: home
+      - type: Call
+        skill: inspect_top
+        args:
+          top_pose: inspect_top_pose
+      - type: Call
+        skill: inspect_side
+        args:
+          side_pose: inspect_side_pose
+      - type: Call
+        skill: home
+      - type: ReadDI
+        channel: 4
+        variable: top_ok
+      - type: ReadDI
+        channel: 5
+        variable: side_ok
+      - type: If
+        condition: "top_ok == True"
+        then:
+          - type: If
+            condition: "side_ok == True"
+            then:
+              - type: MoveL
+                target: accept_bin
+                speed: 0.2
+                acceleration: 0.3
+              - type: Call
+                skill: open_gripper
+              - type: SetDO
+                channel: 6
+                value: true
+            else:
+              - type: MoveL
+                target: reject_bin
+                speed: 0.2
+                acceleration: 0.3
+              - type: Call
+                skill: open_gripper
+        else:
+          - type: MoveL
+            target: reject_bin
+            speed: 0.2
+            acceleration: 0.3
+          - type: Call
+            skill: open_gripper
+      - type: Call
+        skill: home

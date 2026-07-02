@@ -1,0 +1,16 @@
+robotir_version: "0.1"
+metadata:
+  name: "B03 Wait and IO"
+  difficulty: beginner
+skills:
+  - name: signal_ready
+    entry: true
+    body:
+      - type: SetDO
+        channel: 0
+        value: true
+      - type: WaitTime
+        duration: 1.0
+      - type: SetDO
+        channel: 0
+        value: false

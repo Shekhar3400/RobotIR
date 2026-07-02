@@ -1,0 +1,21 @@
+robotir_version: "0.1"
+metadata:
+  name: "B04 Conditional"
+  difficulty: beginner
+skills:
+  - name: check_sensor
+    entry: true
+    body:
+      - type: ReadDI
+        channel: 0
+        variable: sensor_val
+      - type: If
+        condition: "sensor_val == True"
+        then:
+          - type: SetDO
+            channel: 1
+            value: true
+        else:
+          - type: SetDO
+            channel: 1
+            value: false
