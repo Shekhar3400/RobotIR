@@ -422,8 +422,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         # 3D viewer
         try:
             from robotir.visualizer3d.renderer import RobotIRViewer
-            title = f"RobotIR Viewer — {Path(args.input).stem}"
-            viewer = RobotIRViewer(program, title=title, auto_start=True)
+            title = f"RobotIR Simulator — {Path(args.input).stem}"
+            viewer = RobotIRViewer(program, title=title, auto_start=True,
+                                   source_file=str(args.input))
             if log_path:
                 def _on_complete(state, log):
                     from robotir.runtime.interpreter import Interpreter as _I
