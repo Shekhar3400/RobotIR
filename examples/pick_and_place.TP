@@ -1,0 +1,78 @@
+! ========================================================
+! RobotIR-generated FANUC TP
+! Program  : Pick and Place
+! Author   : RobotIR Team
+! Robot    : r2000ib
+! RobotIR  : v0.1
+! Generated: 2026-07-02T10:30:35Z
+! ========================================================
+
+/PROG  OPEN_GRIPPER
+/ATTR
+OWNER		= MNEDITOR;
+COMMENT		= "RobotIR generated";
+PROG_SIZE	= 0;
+CREATE		= DATE 00-00-00  TIME 00:00:00;
+MODIFIED	= DATE 00-00-00  TIME 00:00:00;
+FILE_NAME	= ;
+MEMORY_SIZE	= 0;
+/MN
+     1:  DO[0]=OFF
+     2:  WAIT 0.30(sec)
+     3:  END ;
+/POS
+/END
+
+/PROG  CLOSE_GRIPPER
+/ATTR
+OWNER		= MNEDITOR;
+COMMENT		= "RobotIR generated";
+PROG_SIZE	= 0;
+CREATE		= DATE 00-00-00  TIME 00:00:00;
+MODIFIED	= DATE 00-00-00  TIME 00:00:00;
+FILE_NAME	= ;
+MEMORY_SIZE	= 0;
+/MN
+     1:  DO[0]=ON
+     2:  WAIT 0.30(sec)
+     3:  ! Verify grasp by checking gripper DI feedback
+     4:  IF (get_digital_in(1) == False),JMP LBL[5]
+     5:  JMP LBL[15]
+     6:  LBL[5:then]
+     7:  ! Grasp failure — object not detected
+     8:  DO[1]=ON
+     9:  LBL[18:end_if]
+    10:  END ;
+/POS
+/END
+
+/PROG  PICK_AND_PLACE
+/ATTR
+OWNER		= MNEDITOR;
+COMMENT		= "RobotIR generated";
+PROG_SIZE	= 0;
+CREATE		= DATE 00-00-00  TIME 00:00:00;
+MODIFIED	= DATE 00-00-00  TIME 00:00:00;
+FILE_NAME	= ;
+MEMORY_SIZE	= 0;
+/MN
+     1:  ! === Pick Phase ===
+     2:  CALL OPEN_GRIPPER
+     3:  R[1:pre_pick]=[0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]
+     4:  J pre_pick 50% CNT40 ;
+     5:  L pick_pose 300mm/sec FINE ;
+     6:  CALL CLOSE_GRIPPER
+     7:  L pre_pick 300mm/sec CNT40 ;
+     8:  ! === Transit Phase ===
+     9:  R[1:pre_place]=[0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]
+    10:  J pre_place 60% CNT40 ;
+    11:  ! === Place Phase ===
+    12:  L place_pose 300mm/sec FINE ;
+    13:  CALL OPEN_GRIPPER
+    14:  L pre_place 400mm/sec FINE ;
+    15:  ! === Return to Home ===
+    16:  J PR[7] 40% FINE ;
+    17:  END ;
+/POS
+  PR[7,1:pos]={J1:0.00, J2:-90.00, J3:90.00, J4:-90.00, J5:-90.00, J6:0.00}
+/END

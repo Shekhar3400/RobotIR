@@ -1,0 +1,17 @@
+robot_id: kr10_r1100
+manufacturer: KUKA
+model: KR10 R1100
+dof: 6
+supported_motion_types: [MoveJ, MoveL, MoveC]
+max_tcp_speed: 2.1
+max_tcp_acceleration: 4.0
+max_payload_kg: 10.0
+has_force_control: false
+io_channels:
+  - {index: 0, name: "$OUT[1]", type: digital_out}
+  - {index: 1, name: "$OUT[2]", type: digital_out}
+  - {index: 0, name: "$IN[1]",  type: digital_in}
+  - {index: 1, name: "$IN[2]",  type: digital_in}
+  - {index: 0, name: "$ANOUT[1]", type: analog_out}
+krl_version: "8.6"
+controller: KR C5

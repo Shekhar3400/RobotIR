@@ -1,0 +1,17 @@
+robot_id: r2000ib
+manufacturer: FANUC
+model: R-2000iB/165F
+dof: 6
+supported_motion_types: [MoveJ, MoveL, MoveC]
+max_tcp_speed: 2.0
+max_tcp_acceleration: 3.0
+max_payload_kg: 165.0
+has_force_control: false
+io_channels:
+  - {index: 0, name: "DO[1]",  type: digital_out}
+  - {index: 1, name: "DO[2]",  type: digital_out}
+  - {index: 0, name: "DI[1]",  type: digital_in}
+  - {index: 1, name: "DI[2]",  type: digital_in}
+  - {index: 0, name: "AO[1]",  type: analog_out}
+controller: R-30iB
+tp_version: "9.1"

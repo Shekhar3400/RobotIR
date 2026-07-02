@@ -1,0 +1,59 @@
+; ===========================================================
+; RobotIR-generated KRL
+; Program  : Pick and Place
+; Author   : RobotIR Team
+; Robot    : kr10_r1100 (KUKA KR10 R1100)
+; RobotIR  : v0.1
+; Generated: 2026-07-02T10:30:34Z
+; ===========================================================
+
+&ACCESS RVP
+&REL 26
+DEFDAT  Pick and Place
+DECL E6AXIS JHOME_7 = {A1 0.000, A2 -90.000, A3 90.000, A4 -90.000, A5 -90.000, A6 0.000, E1 0, E2 0, E3 0, E4 0, E5 0, E6 0}
+ENDDAT
+
+
+DEF OPEN_GRIPPER()
+; RobotIR skill: open_gripper
+  $OUT[0] = FALSE
+  WAIT SEC 0.3000
+END
+
+
+DEF CLOSE_GRIPPER()
+; RobotIR skill: close_gripper
+  $OUT[0] = TRUE
+  WAIT SEC 0.3000
+  ; Verify grasp by checking gripper DI feedback
+  IF get_digital_in(1) == False THEN
+  ; Grasp failure — object not detected
+  $OUT[1] = TRUE
+  ENDIF
+END
+
+
+DEF PICK_AND_PLACE(E6POS pick_pose, E6POS place_pose, REAL approach_height, REAL travel_speed)
+; RobotIR skill: pick_and_place
+  ; === Pick Phase ===
+  OPEN_GRIPPER()
+  pre_pick = [0.4, -0.2, 0.35, 3.14159, 0.0, 0.0]
+  PTP pre_pick Vel=50 % PDAT1 Tool[1]
+  LIN pick_pose Vel=15 m/s CPDAT1 Tool[1]
+  CLOSE_GRIPPER()
+  LIN pre_pick Vel=15 m/s CPDAT1 Tool[1]
+  ; === Transit Phase ===
+  pre_place = [0.2, 0.4, 0.35, 3.14159, 0.0, 0.0]
+  PTP pre_place Vel=60 % PDAT1 Tool[1]
+  ; === Place Phase ===
+  LIN place_pose Vel=15 m/s CPDAT1 Tool[1]
+  OPEN_GRIPPER()
+  LIN pre_place Vel=20 m/s CPDAT1 Tool[1]
+  ; === Return to Home ===
+  PTP JHOME_7 Vel=40 % PDAT1 Tool[1]
+END
+
+DEF MAIN()
+  ; Entry point
+  PICK_AND_PLACE()
+END

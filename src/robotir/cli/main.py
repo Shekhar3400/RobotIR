@@ -22,8 +22,11 @@ import sys
 from pathlib import Path
 
 # Trigger backend self-registration (all backends)
-import robotir.backend.ur.backend  # noqa: F401
-import robotir.backend.rapid.backend  # noqa: F401
+import robotir.backend.ur.backend    # noqa: F401
+import robotir.backend.rapid.backend # noqa: F401
+import robotir.backend.krl.backend   # noqa: F401
+import robotir.backend.fanuc.backend # noqa: F401
+import robotir.backend.ros2.backend  # noqa: F401
 
 from robotir.backend.registry import BackendRegistry
 from robotir.capability.checker import CapabilityChecker
@@ -443,8 +446,84 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_mlir(args: argparse.Namespace) -> int:
+    """Lower a RobotIR program to MLIR textual IR."""
+    from robotir.mlir.lowering import RobotIRToMLIRLowering
+    from robotir.mlir.printer import MLIRPrinter
+    parser = YAMLParser()
+    try:
+        program = parser.parse_file(args.input)
+    except Exception as exc:
+        _err(f"Parse error: {exc}")
+        return 1
+    module = RobotIRToMLIRLowering().lower(program)
+    text = MLIRPrinter().print(module)
+    output = getattr(args, "output", None)
+    if output:
+        Path(output).write_text(text, encoding="utf-8")
+        _ok(f"MLIR -> {output}")
+    else:
+        print(text)
+    return 0
+
+
+def cmd_demo(args: argparse.Namespace) -> int:
+    """Launch the demo menu or list demos."""
+    demos = {
+        "1": ("Pick & Place",   "examples/pick_and_place.robotir.yaml"),
+        "2": ("Welding Seam",   "examples/welding_seam.robotir.yaml"),
+        "3": ("Palletizing",    "benchmarks/programs/intermediate/i06_palletizing.robotir.yaml"),
+        "4": ("Assembly",       "benchmarks/programs/intermediate/i07_assembly.robotir.yaml"),
+        "5": ("Inspection",     "benchmarks/programs/intermediate/i04_inspection.robotir.yaml"),
+        "6": ("Sorting",        "benchmarks/programs/intermediate/i02_sorting.robotir.yaml"),
+        "7": ("Conveyor Feed",  "benchmarks/programs/intermediate/i08_conveyor_feed.robotir.yaml"),
+        "8": ("Tool Change",    "benchmarks/programs/intermediate/i05_tool_change.robotir.yaml"),
+    }
+    if getattr(args, "list", False):
+        print("\nRobotIR Demo Programs:")
+        for k, (name, path) in demos.items():
+            print(f"  {k}.  {name:<20}  {path}")
+        print("\nRun:  robotir run <path>")
+        return 0
+    print("\nRobotIR Demo Menu")
+    print("=" * 40)
+    for k, (name, _) in demos.items():
+        print(f"  [{k}] {name}")
+    print("  [q] Quit")
+    print()
+    choice = input("Select demo: ").strip().lower()
+    if choice == "q":
+        return 0
+    if choice not in demos:
+        _err(f"Invalid choice '{choice}'")
+        return 1
+    name, path = demos[choice]
+    _ok(f"Launching: {name}")
+    import importlib, sys as _sys
+    _sys.argv = ["robotir", "run", path]
+    run_args = argparse.Namespace(
+        input=path, profile="ur5e", no_viewer=False, log=None, speed=1.0,
+    )
+    return cmd_run(run_args)
+
+
 def cmd_explain(args: argparse.Namespace) -> int:
     """Compiler Explorer: trace every pipeline stage (v4)."""
+    from robotir.explain.explainer import CompilerExplainer
+    profile = _resolve_profile(args.profile)
+    if profile is None:
+        _err(f"Unknown profile '{args.profile}'.")
+        return 1
+    explainer = CompilerExplainer(profile=profile, backend=args.backend)
+    result = explainer.explain_file(args.input)
+    content = result.to_markdown() if getattr(args, "markdown", False) else result.format()
+    output_path = getattr(args, "output", None)
+    if output_path:
+        Path(output_path).write_text(content, encoding="utf-8")
+        _ok(f"Explanation -> {output_path}")
+    else:
+        print(content)
+    return 0 if result.success else 1
     from robotir.explain.explainer import CompilerExplainer
 
     profile = _resolve_profile(args.profile)
@@ -587,6 +666,17 @@ def _build_parser() -> argparse.ArgumentParser:
                        choices=[0.25, 0.5, 1.0, 2.0, 4.0],
                        help="Playback speed multiplier")
     p_run.set_defaults(func=cmd_run)
+
+    # mlir (v1.0 — MLIR lowering)
+    p_ml = sub.add_parser("mlir", help="Lower a RobotIR program to MLIR textual IR")
+    p_ml.add_argument("--input", "-i", required=True, help="Input .robotir.yaml")
+    p_ml.add_argument("--output", "-o", help="Write MLIR to file (default: stdout)")
+    p_ml.set_defaults(func=cmd_mlir)
+
+    # demo (v1.0 — demo menu)
+    p_dm = sub.add_parser("demo", help="Launch interactive demo menu")
+    p_dm.add_argument("--list", action="store_true", help="List available demos")
+    p_dm.set_defaults(func=cmd_demo)
 
     return root
 
